@@ -530,20 +530,18 @@ const CONTACT_LINKS = [
   {
     id: "github",
     label: "GitHub",
-    value: "click here",
+    value: "github.com/Param3504",
     href: PROFILE.github,
     icon: "github",
     external: true,
-    clickHere: true,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    value: "click here",
+    value: "linkedin.com/in/param-prajapati",
     href: PROFILE.linkedin,
     icon: "linkedin",
     external: true,
-    clickHere: true,
   },
 ] as const;
 
@@ -1227,10 +1225,7 @@ function HomePage() {
                   <span className="contact-link-text">
                     <span className="contact-link-label">{link.label}</span>
                     <span
-                      className={cn(
-                        "contact-link-value",
-                        "clickHere" in link && link.clickHere && "contact-link-click-here"
-                      )}
+                      className="contact-link-value"
                     >
                       {link.value}
                     </span>
