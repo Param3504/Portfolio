@@ -2045,6 +2045,30 @@
   }
 }
 
+@media (max-width: 900px) {
+  .nav {
+    background: rgba(6, 10, 18, 0.9);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+  }
+
+  .hero.section {
+    padding-top: 5.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .architecture-panel-ribbon-handle {
+    background: var(--bg-elevated);
+    border-color: var(--border);
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .architecture-panel-ribbon-chevron {
+    color: var(--accent);
+  }
+}
+
 /* Project detail popup */
 .project-card-link {
   display: block;
