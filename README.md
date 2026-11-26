@@ -1,27 +1,19 @@
 # Param Prajapati — Portfolio
 
-Personal portfolio site built with **React + Vite**. Content is sourced from resume and project work (including **Trade Promo Optimiser** in execDas).
+Personal portfolio site built with **React, TypeScript, and Vite**. Content comes from my resume and project work, including the **Trade Promo Optimiser** platform.
+
+**Live site:** https://param3504.github.io/Portfolio/
 
 ## Run locally
 
 ```bash
+git clone https://github.com/Param3504/Portfolio.git
 cd Portfolio
 npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (usually `http://localhost:5173`).
-
-## Replace placeholder images
-
-Drop your own files into `public/` (same filenames):
-
-| File | Use |
-|------|-----|
-| `profile.svg` or `profile.jpg` | Hero photo — update `src/App.tsx` `src` if you change extension |
-| `project-trade-promo.svg` | Trade Promo Optimiser screenshot |
-| `project-genai.svg` | Atlas / GenAI project |
-| `project-default.svg` | Other projects |
+Open the URL shown in the terminal, usually `http://localhost:5173`.
 
 ## Build for production
 
@@ -30,28 +22,27 @@ npm run build
 npm run preview
 ```
 
-Output is in `dist/`.
+The build output goes to `dist/`.
 
-## Deploy to GitHub Pages
+## Deploy
 
-Live URL (after deploy): **https://param3504.github.io/Portfolio/**
+Every push to `main` triggers `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. In the repo settings, **Pages → Build and deployment** must be set to **GitHub Actions**.
 
-1. Create a public repo: [github.com/new](https://github.com/new) named **`portfolio`** (no README).
-2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. From this folder, push (one-time login if prompted):
+`vite.config.ts` sets `base: "/Portfolio/"`. Keep it in sync with the repo name, because GitHub Pages serves the site from that path.
 
-```bash
-cd Portfolio
-git remote add origin https://github.com/Param3504/Portfolio.git   # skip if already set
-git push -u origin main
-```
+## Replace placeholder images
 
-The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+Drop files into `public/` using the same names:
 
-> `vite.config.ts` uses `base: "/Portfolio/"` — must match your repo name exactly (case-sensitive on GitHub Pages).
+| File | Use |
+|------|-----|
+| `profile.svg` or `profile.jpg` | Hero photo. If you change the extension, update the `src` in `src/App.tsx`. |
+| `project-trade-promo.svg` | Trade Promo Optimiser screenshot |
+| `project-genai.svg` | Atlas and GenAI project |
+| `project-default.svg` | Other projects |
 
 ## Project order
 
-1. **Trade Promo Optimiser** (featured) — execDas / RGM dashboard
+1. **Trade Promo Optimiser** (featured): execDas RGM dashboard
 2. Atlas Companion, Data Product Marketplace, Smart Targets
-3. Academic & side projects
+3. Academic and side projects
