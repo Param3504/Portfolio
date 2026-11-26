@@ -2057,16 +2057,14 @@
   }
 }
 
-@media (max-width: 640px) {
-  .architecture-panel-ribbon-handle {
-    background: var(--bg-elevated);
-    border-color: var(--border);
-    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.4);
-  }
-
-  .architecture-panel-ribbon-chevron {
-    color: var(--accent);
-  }
+.architecture-panel-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
 }
 
 /* Project detail popup */

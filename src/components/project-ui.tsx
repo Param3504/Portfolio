@@ -170,20 +170,7 @@ export function ProjectCardCarousel({
 
 export function ArchitectureTabs({ layers }: { layers: ArchitectureLayer[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [ribbonOpen, setRibbonOpen] = useState(false);
-  const [ribbonBounceStopped, setRibbonBounceStopped] = useState<Record<number, boolean>>({});
   const active = layers[activeIndex] ?? layers[0];
-  const hasPanelImage = Boolean(active.panelImage);
-  const showRibbonBounce = hasPanelImage && !ribbonOpen && !ribbonBounceStopped[activeIndex];
-
-  useEffect(() => {
-    setRibbonOpen(false);
-  }, [activeIndex]);
-
-  const handleRibbonClick = () => {
-    setRibbonBounceStopped((prev) => ({ ...prev, [activeIndex]: true }));
-    setRibbonOpen((open) => !open);
-  };
 
   return (
     <div className="architecture-layers">
@@ -206,42 +193,20 @@ export function ArchitectureTabs({ layers }: { layers: ArchitectureLayer[] }) {
           );
         })}
       </div>
-      <div
-        className={cn("architecture-panel", hasPanelImage && "architecture-panel-has-ribbon")}
-        role="tabpanel"
-      >
-        <div className="architecture-panel-layout">
-          <div className="architecture-panel-copy">
-            <h5 className="architecture-panel-title">{active.title}</h5>
-            <p>{active.description}</p>
-          </div>
-
-          {hasPanelImage && (
-            <div className={cn("architecture-panel-ribbon", ribbonOpen && "architecture-panel-ribbon-open")}>
-              <div className="architecture-panel-ribbon-drawer" aria-hidden={!ribbonOpen}>
-                <img
-                  src={assetUrl(active.panelImage!)}
-                  alt={active.panelImageAlt ?? active.title}
-                  loading="lazy"
-                />
-              </div>
-              <button
-                type="button"
-                className={cn(
-                  "architecture-panel-ribbon-handle",
-                  showRibbonBounce && "architecture-panel-ribbon-handle-bounce",
-                )}
-                onClick={handleRibbonClick}
-                aria-label={ribbonOpen ? "Hide UI screenshot" : "Show UI screenshot"}
-                aria-expanded={ribbonOpen}
-              >
-                <span className="architecture-panel-ribbon-chevron" aria-hidden>
-                  {ribbonOpen ? "›" : "‹"}
-                </span>
-              </button>
-            </div>
-          )}
+      <div className="architecture-panel" role="tabpanel">
+        <div className="architecture-panel-copy">
+          <h5 className="architecture-panel-title">{active.title}</h5>
+          <p>{active.description}</p>
         </div>
+
+        {active.panelImage && (
+          <img
+            className="architecture-panel-image"
+            src={assetUrl(active.panelImage)}
+            alt={active.panelImageAlt ?? active.title}
+            loading="lazy"
+          />
+        )}
       </div>
     </div>
   );
