@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Param Prajapati | Portfolio</title>
+    <script>
+      (function () {
+        var base = "/Portfolio/";
+        var path = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : "";
+        location.replace(base + "?p=" + encodeURIComponent(path + location.search + location.hash));
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
