@@ -151,7 +151,7 @@ export function ProjectCardCarousel({
   }, [images.length, intervalMs]);
 
   return (
-    <div className="project-card-carousel" aria-roledescription="carousel" aria-live="polite">
+    <div className="project-card-carousel" aria-roledescription="carousel">
       <img key={active.src} src={assetUrl(active.src)} alt={active.alt} loading="lazy" />
       <div className="project-card-carousel-dots" aria-hidden>
         {images.map((shot, index) => (
