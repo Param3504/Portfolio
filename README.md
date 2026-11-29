@@ -36,7 +36,7 @@ Drop files into `public/` using the same names:
 
 | File | Use |
 |------|-----|
-| `profile.svg` or `profile.jpg` | Hero photo. If you change the extension, update the `src` in `src/App.tsx`. |
+| `profile.png` | Hero photo and social preview image. If you change the extension, update the `src` in `src/App.tsx` and the `og:image` and `twitter:image` tags in `index.html`. |
 | `project-trade-promo.svg` | Trade Promo Optimiser screenshot |
 | `project-genai.svg` | Atlas and GenAI project |
 | `project-default.svg` | Other projects |
