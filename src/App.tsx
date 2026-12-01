@@ -106,9 +106,11 @@ function ExperienceTabs({ jobs }: { jobs: Experience[] }) {
           return (
             <button
               key={entry.id}
+              id={`experience-tab-${entry.id}`}
               type="button"
               role="tab"
               aria-selected={isActive}
+              aria-controls="experience-panel"
               className={cn("about-tab", isActive && "about-tab-active")}
               onClick={() => setActiveIndex(index)}
             >
@@ -117,7 +119,12 @@ function ExperienceTabs({ jobs }: { jobs: Experience[] }) {
           );
         })}
       </div>
-      <div className="about-panel glass" role="tabpanel">
+      <div
+        className="about-panel glass"
+        role="tabpanel"
+        id="experience-panel"
+        aria-labelledby={`experience-tab-${job.id}`}
+      >
         <h3 className="about-panel-title">
           {job.company}
           <span className="experience-meta-inline">
