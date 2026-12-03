@@ -28,7 +28,7 @@ export default function ProjectPage() {
       ? `${project.title} · ${import.meta.env.VITE_SITE_NAME ?? "Param Prajapati"}`
       : "Project · Portfolio";
     return () => {
-      document.title = "Param Prajapati · Portfolio";
+      document.title = "Param Prajapati | Portfolio";
     };
   }, [project]);
 
