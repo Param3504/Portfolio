@@ -1073,7 +1073,7 @@ function HomePage() {
                   {featured.screenshots && featured.screenshots.length > 0 ? (
                     <ProjectScreenshots images={featured.screenshots} />
                   ) : (
-                    <img src={assetUrl(featured.image)} alt={featured.title} />
+                    <img src={assetUrl(featured.image)} alt={featured.title} loading="lazy" />
                   )}
                 </Link>
                 <div className="project-featured-body">
