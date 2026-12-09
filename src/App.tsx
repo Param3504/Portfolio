@@ -164,9 +164,11 @@ function AboutTabs({ tabs }: { tabs: AboutTab[] }) {
           return (
             <button
               key={tab.id}
+              id={`about-tab-${tab.id}`}
               type="button"
               role="tab"
               aria-selected={isActive}
+              aria-controls="about-panel"
               className={cn("about-tab", isActive && "about-tab-active")}
               onClick={() => setActiveIndex(index)}
             >
@@ -175,7 +177,12 @@ function AboutTabs({ tabs }: { tabs: AboutTab[] }) {
           );
         })}
       </div>
-      <div className="about-panel glass" role="tabpanel">
+      <div
+        className="about-panel glass"
+        role="tabpanel"
+        id="about-panel"
+        aria-labelledby={`about-tab-${active.id}`}
+      >
         <h3 className="about-panel-title">{active.title}</h3>
 
         {active.education ? (
