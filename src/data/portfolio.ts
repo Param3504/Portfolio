@@ -462,7 +462,7 @@ export const PROJECTS: Project[] = [
     title: "Pfizer Doctor Assistant",
     subtitle: "GenAI · RBAC · chat, voice notes & call log",
     cardSubtitle: "Pfizer · doctor-patient assistant",
-    period: "Dec 2025 to Jan 2025",
+    period: "Dec 2025 to Jan 2026",
     client: "Sigmoid · Pfizer",
     image: "/project-genai.svg",
     screenshots: [
