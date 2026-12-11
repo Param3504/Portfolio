@@ -1224,22 +1224,24 @@
 
 .project-screenshots-dots {
   display: flex;
-  gap: 0.4rem;
+  gap: 0;
 }
 
 .project-screenshots-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  padding: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.525rem;
   border: none;
   border-radius: 999px;
   background: var(--border);
+  background-clip: content-box;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
 .project-screenshots-dot-active {
   background: var(--accent);
+  background-clip: content-box;
   transform: scale(1.2);
 }
 
@@ -1878,23 +1880,25 @@
 .contact-usp-dots {
   display: flex;
   justify-content: center;
-  gap: 0.45rem;
-  margin-top: 0.65rem;
+  gap: 0;
+  margin-top: 0.15rem;
 }
 
 .contact-usp-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  padding: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.525rem;
   border: none;
   border-radius: 999px;
   background: var(--border);
+  background-clip: content-box;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
 .contact-usp-dot-active {
   background: var(--accent);
+  background-clip: content-box;
   transform: scale(1.15);
 }
 
