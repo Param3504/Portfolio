@@ -906,7 +906,10 @@ function HomePage() {
                 <span className="nav-drawer-social-icon">
                   <ContactLinkIcon icon="github" />
                 </span>
-                <span>GitHub</span>
+                <span>
+                  GitHub
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
               </a>
               <span className="nav-drawer-social-sep" aria-hidden />
               <a
@@ -919,7 +922,10 @@ function HomePage() {
                 <span className="nav-drawer-social-icon">
                   <ContactLinkIcon icon="linkedin" />
                 </span>
-                <span>LinkedIn</span>
+                <span>
+                  LinkedIn
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
               </a>
               <span className="nav-drawer-social-sep" aria-hidden />
               <a
@@ -1020,6 +1026,7 @@ function HomePage() {
                   className="btn btn-outline"
                 >
                   GitHub
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <ResumeDownloadLink className="hero-resume-btn" />
               </div>
