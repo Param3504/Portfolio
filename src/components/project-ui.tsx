@@ -19,7 +19,7 @@ export function ProjectScreenshots({ images }: { images: ProjectScreenshot[] }) 
       <div className="project-screenshots-stack" aria-label="Product screenshots">
         {images.map((shot) => (
           <figure key={shot.src} className="project-screenshot-figure">
-            <img src={assetUrl(shot.src)} alt={shot.alt} loading="lazy" />
+            <img src={assetUrl(shot.src)} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
             {shot.caption && <figcaption>{shot.caption}</figcaption>}
           </figure>
         ))}
@@ -28,7 +28,7 @@ export function ProjectScreenshots({ images }: { images: ProjectScreenshot[] }) 
       <div className="project-screenshots-carousel" aria-roledescription="carousel">
         <div className="project-screenshots-carousel-viewport">
           <figure className="project-screenshot-figure">
-            <img key={active.src} src={assetUrl(active.src)} alt={active.alt} />
+            <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} />
             {active.caption && <figcaption>{active.caption}</figcaption>}
           </figure>
         </div>
@@ -96,7 +96,7 @@ export function ProjectGalleryCarousel({
   return (
     <div className="project-modal-carousel project-page-carousel" aria-roledescription="carousel">
       <div className="project-modal-carousel-viewport">
-        <img key={active.src} src={assetUrl(active.src)} alt={active.alt} />
+        <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} />
       </div>
       {images.length > 1 && (
         <div className="project-modal-carousel-controls">
@@ -152,7 +152,7 @@ export function ProjectCardCarousel({
 
   return (
     <div className="project-card-carousel" aria-roledescription="carousel">
-      <img key={active.src} src={assetUrl(active.src)} alt={active.alt} loading="lazy" />
+      <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} loading="lazy" />
       <div className="project-card-carousel-dots" aria-hidden>
         {images.map((shot, index) => (
           <span
@@ -203,6 +203,8 @@ export function ArchitectureTabs({ layers }: { layers: ArchitectureLayer[] }) {
           <img
             className="architecture-panel-image"
             src={assetUrl(active.panelImage)}
+            width={active.panelImageWidth}
+            height={active.panelImageHeight}
             alt={active.panelImageAlt ?? active.title}
             loading="lazy"
           />

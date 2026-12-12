@@ -4,10 +4,14 @@ export type ArchitectureLayer = {
   description: string;
   panelImage?: string;
   panelImageAlt?: string;
+  panelImageWidth?: number;
+  panelImageHeight?: number;
 };
 
 export type ProjectScreenshot = {
   src: string;
+  width?: number;
+  height?: number;
   alt: string;
   caption?: string;
 };
@@ -323,21 +327,29 @@ export const PROJECTS: Project[] = [
     screenshots: [
       {
         src: "/trade-promo-reports.png",
+        width: 1024,
+        height: 524,
         alt: "Reporting & Analytics dashboard comparing My Calendar vs Baseline with KROI, trade spend, and brand charts",
         caption: "Reports · analytics & compare",
       },
       {
         src: "/trade-promo-calendar-1.png",
+        width: 1024,
+        height: 576,
         alt: "Promo Calendar year view with KPI cards, promotion-type charts, and monthly budget bars",
         caption: "Year view · KPIs & charts",
       },
       {
         src: "/trade-promo-calendar-2.png",
+        width: 1024,
+        height: 576,
         alt: "Promo Calendar quarter view with promotion list and product-level promo bars",
         caption: "Quarter view · promo timeline",
       },
       {
         src: "/trade-promo-calendar-3.png",
+        width: 1024,
+        height: 555,
         alt: "Promo Calendar month view with optimized results and week-level promotion grid",
         caption: "Month view · calendar grid",
       },
@@ -345,26 +357,38 @@ export const PROJECTS: Project[] = [
     cardScreenshots: [
       {
         src: "/trade-promo-reports.png",
+        width: 1024,
+        height: 524,
         alt: "Reporting & Analytics dashboard comparing My Calendar vs Baseline with KROI, trade spend, and brand charts",
       },
       {
         src: "/trade-promo-calendar-1.png",
+        width: 1024,
+        height: 576,
         alt: "Promo Calendar year view with KPI cards, promotion-type charts, and monthly budget bars",
       },
       {
         src: "/trade-promo-calendar-2.png",
+        width: 1024,
+        height: 576,
         alt: "Promo Calendar quarter view with promotion list and product-level promo bars",
       },
       {
         src: "/trade-promo-calendar-3.png",
+        width: 1024,
+        height: 555,
         alt: "Promo Calendar month view with optimized results and week-level promotion grid",
       },
       {
         src: "/trade-promo-compare-1.png",
+        width: 1024,
+        height: 556,
         alt: "Scenario comparison with trade spend by month and volume lift share donut chart",
       },
       {
         src: "/trade-promo-compare-2.png",
+        width: 1024,
+        height: 508,
         alt: "Scenario comparison with overall sales and incremental NTS by month",
       },
     ],
@@ -388,6 +412,8 @@ export const PROJECTS: Project[] = [
         description:
           "Step one, customer configuration: planners set min discount, max discount, share %, total budget and brand-level budget, and choose an objective (profitability, sales, and related goals). Discount and frequency guardrails and promo combo rules are captured here. This constraint bundle is the foundation every optimisation run and scenario simulation builds on.",
         panelImage: "/trade-promo-arch-config.png",
+        panelImageWidth: 1024,
+        panelImageHeight: 461,
         panelImageAlt:
           "Discount and financial constraints form with min discount, brand budgets, share %, and objective dropdowns",
       },
@@ -397,6 +423,8 @@ export const PROJECTS: Project[] = [
         description:
           "Step two, optimise: after configuration is confirmed and pushed, the DS layer and FastAPI backend maximise overall sales, profit, and min/max profit output according to the objective selected in configuration. Six microservices preprocess budgets and guardrails, run the promotion model, and return recommended product-level discounts for the best ROI back to the UI.",
         panelImage: "/trade-promo-arch-optimise.png",
+        panelImageWidth: 1024,
+        panelImageHeight: 399,
         panelImageAlt:
           "Configurations table listing customer configs with status, budget, and push actions",
       },
@@ -406,6 +434,8 @@ export const PROJECTS: Project[] = [
         description:
           "Step three, scenarios: planners create a scenario and assign discount % per product (PPG), then send it to DS simulate APIs. Product-wise revenue, discount, and ROI flow into Scenario Manager for compare, publish, or promo-calendar handoff, so teams validate what-if plans before committing trade spend.",
         panelImage: "/trade-promo-arch-scenario.png",
+        panelImageWidth: 1024,
+        panelImageHeight: 529,
         panelImageAlt:
           "Scenario Manager table with status chips, ROI, i-NTS, and compare workflow",
       },
@@ -432,18 +462,26 @@ export const PROJECTS: Project[] = [
     screenshots: [
       {
         src: "/compass-companion/compass-1-home.png",
+        width: 512,
+        height: 301,
         alt: "Data Companion home with suggested queries and chat input",
       },
       {
         src: "/compass-companion/compass-2-chart.png",
+        width: 512,
+        height: 301,
         alt: "Data Companion grouped bar chart for yearly units sold and revenue trend",
       },
       {
         src: "/compass-companion/compass-3-forecast.png",
+        width: 512,
+        height: 301,
         alt: "Data Companion forecast line chart with three-month unit predictions",
       },
       {
         src: "/compass-companion/compass-4-table.png",
+        width: 512,
+        height: 301,
         alt: "Data Companion tabular response with top product sales",
       },
     ],
@@ -468,18 +506,26 @@ export const PROJECTS: Project[] = [
     screenshots: [
       {
         src: "/pfizer-bot/pfizer-1-home.png",
+        width: 512,
+        height: 364,
         alt: "Pfizer assistant home with example doctor interaction queries",
       },
       {
         src: "/pfizer-bot/pfizer-2-chat.png",
+        width: 512,
+        height: 364,
         alt: "Pfizer Pflippy chat with doctor profile and meeting suggestions",
       },
       {
         src: "/pfizer-bot/pfizer-3-recording.png",
+        width: 512,
+        height: 292,
         alt: "Pfizer Rapid Response Tool voice note logging form",
       },
       {
         src: "/pfizer-bot/pfizer-4-summary.png",
+        width: 512,
+        height: 292,
         alt: "Pfizer generated call summary with content utilization insights",
       },
     ],
@@ -502,18 +548,26 @@ export const PROJECTS: Project[] = [
     screenshots: [
       {
         src: "/atlas/atlas-1-home.png",
+        width: 1024,
+        height: 622,
         alt: "ATLAS Data Companion chat with bar chart response",
       },
       {
         src: "/atlas/atlas-2-table.png",
+        width: 1024,
+        height: 629,
         alt: "ATLAS data table with brand sales and follow-up tabs",
       },
       {
         src: "/atlas/atlas-3-line.png",
+        width: 1024,
+        height: 622,
         alt: "ATLAS line chart for top sales declines by brand",
       },
       {
         src: "/atlas/atlas-4-bar.png",
+        width: 1024,
+        height: 576,
         alt: "ATLAS bar chart for largest sales declines",
       },
     ],
@@ -535,26 +589,38 @@ export const PROJECTS: Project[] = [
     screenshots: [
       {
         src: "/dmp/dmp-1-landing.png",
+        width: 1024,
+        height: 728,
         alt: "DMP landing page with global data product catalogue and explore entry points",
       },
       {
         src: "/dmp/dmp-2-explore.png",
+        width: 1024,
+        height: 728,
         alt: "DMP product detail page for Business Pulse with coverage and navigation cards",
       },
       {
         src: "/dmp/dmp-3-onboard.png",
+        width: 1024,
+        height: 728,
         alt: "DMP add new data product onboarding wizard with step progress",
       },
       {
         src: "/dmp/dmp-4-lineage-map.png",
+        width: 1024,
+        height: 728,
         alt: "DMP lineage configuration with Snowflake-Databricks table mapping",
       },
       {
         src: "/dmp/dmp-5-lineage-graph.png",
+        width: 1024,
+        height: 728,
         alt: "DMP report lineage graph from source through bronze silver gold to report",
       },
       {
         src: "/dmp/dmp-6-coverage.png",
+        width: 1024,
+        height: 721,
         alt: "DMP data sufficiency summary with drill-down by country customer and brand",
       },
     ],
@@ -578,22 +644,32 @@ export const PROJECTS: Project[] = [
     screenshots: [
       {
         src: "/cite/cite-1-portfolio.png",
+        width: 1024,
+        height: 660,
         alt: "CITE client portfolio with LOB cards, portfolio value, and quarterly sales charts",
       },
       {
         src: "/cite/cite-2-sales.png",
+        width: 1024,
+        height: 665,
         alt: "CITE sales insights with monthly stacked bars, top locations, and category breakdown",
       },
       {
         src: "/cite/cite-3-products.png",
+        width: 1024,
+        height: 664,
         alt: "CITE product insights with units by category, location, and fast or slow movers",
       },
       {
         src: "/cite/cite-4-product-hub.png",
+        width: 1024,
+        height: 660,
         alt: "CITE product hub table grouped by location with search and dietary filters",
       },
       {
         src: "/cite/cite-5-service.png",
+        width: 1024,
+        height: 660,
         alt: "CITE service insights with case KPIs, case type, location, and SLA charts",
       },
     ],
@@ -619,14 +695,20 @@ export const PROJECTS: Project[] = [
     screenshots: [
       {
         src: "/smart-targets/smart-targets-1-adjust-approve.png",
+        width: 512,
+        height: 299,
         alt: "Smart Target adjust and approve screen with primary and secondary adjustment workflow",
       },
       {
         src: "/smart-targets/smart-targets-2-summary-table.png",
+        width: 512,
+        height: 305,
         alt: "Smart Target summary table with KPI cards and target rows by region and channel",
       },
       {
         src: "/smart-targets/smart-targets-3-upload-approval.png",
+        width: 512,
+        height: 321,
         alt: "Smart Target upload approval workflow table with selected targets and send for approval action",
       },
     ],

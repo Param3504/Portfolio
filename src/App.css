@@ -2184,6 +2184,7 @@
 .project-modal-carousel-viewport img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: min(52vh, 480px);
   object-fit: cover;
   object-position: center;
