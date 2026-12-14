@@ -1082,7 +1082,6 @@ function HomePage() {
                     "project-featured-media project-card-clickable",
                     "project-featured-link",
                   )}
-                  aria-label={`View ${featured.title} project`}
                 >
                   {featured.screenshots && featured.screenshots.length > 0 ? (
                     <ProjectScreenshots images={featured.screenshots} />
