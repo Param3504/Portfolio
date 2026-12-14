@@ -25,7 +25,7 @@ export function ProjectScreenshots({ images }: { images: ProjectScreenshot[] }) 
         ))}
       </div>
 
-      <div className="project-screenshots-carousel" aria-roledescription="carousel">
+      <div className="project-screenshots-carousel" aria-roledescription="carousel" aria-label="Product screenshot carousel">
         <div className="project-screenshots-carousel-viewport">
           <figure className="project-screenshot-figure">
             <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} />
