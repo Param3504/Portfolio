@@ -195,7 +195,7 @@ export default function ProjectPage() {
                 >
                   <img
                     src={assetUrl(getProjectThumbnail(p))}
-                    alt={p.title}
+                    alt=""
                     loading="lazy"
                   />
                   <div>
