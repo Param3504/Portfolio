@@ -27,8 +27,17 @@ export default function ProjectPage() {
     document.title = project
       ? `${project.title} · ${import.meta.env.VITE_SITE_NAME ?? "Param Prajapati"}`
       : "Project · Portfolio";
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const previous = meta?.content ?? "";
+    const summary = project
+      ? (project.modalDescription ?? project.stackSummary ?? project.highlights.join(" "))
+      : "";
+    if (meta && summary) {
+      meta.content = summary.length > 160 ? `${summary.slice(0, 157).trimEnd()}...` : summary;
+    }
     return () => {
       document.title = "Param Prajapati | Portfolio";
+      if (meta) meta.content = previous;
     };
   }, [project]);
 
