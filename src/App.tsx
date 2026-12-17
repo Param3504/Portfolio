@@ -1044,6 +1044,8 @@ function HomePage() {
                   className="hero-image"
                   width={360}
                   height={360}
+                  fetchPriority="high"
+                  decoding="async"
                 />
               </div>
             </div>
