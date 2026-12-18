@@ -63,6 +63,7 @@ export default function ProjectPage() {
       <div className="bg-mesh" aria-hidden />
       <ProjectSiteHeader />
 
+      <main>
       <section className="project-page-hero">
         <div className="container">
           <div className="project-page-hero-grid">
@@ -217,6 +218,7 @@ export default function ProjectPage() {
           </div>
         </section>
       )}
+      </main>
     </div>
   );
 }
