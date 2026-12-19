@@ -306,6 +306,7 @@ function ContactUspSlider({ slides }: { slides: readonly ContactUspSlide[] }) {
 
   useEffect(() => {
     if (slides.length <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActiveIndex((i) => (i + 1) % slides.length);
     }, 1000);
