@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://param3504.github.io/Portfolio/sitemap.xml
