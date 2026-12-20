@@ -174,7 +174,7 @@ export function ArchitectureTabs({ layers }: { layers: ArchitectureLayer[] }) {
 
   return (
     <div className="architecture-layers">
-      <h4 className="architecture-heading">Three-layer architecture</h4>
+      <h3 className="architecture-heading">Three-layer architecture</h3>
       <p className="architecture-subtitle">(configuration → optimise → simulate)</p>
       <div className="architecture-tabs" role="tablist" aria-label="Three-layer architecture">
         {layers.map((layer, index) => {
@@ -195,7 +195,7 @@ export function ArchitectureTabs({ layers }: { layers: ArchitectureLayer[] }) {
       </div>
       <div className="architecture-panel" role="tabpanel">
         <div className="architecture-panel-copy">
-          <h5 className="architecture-panel-title">{active.title}</h5>
+          <h4 className="architecture-panel-title">{active.title}</h4>
           <p>{active.description}</p>
         </div>
 
