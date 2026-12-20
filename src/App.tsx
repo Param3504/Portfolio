@@ -725,7 +725,7 @@ function HomePage() {
                 key={item.id}
                 href={`#${item.id}`}
                 className={cn(activeSection === item.id && "nav-link-active")}
-                aria-current={activeSection === item.id ? "page" : undefined}
+                aria-current={activeSection === item.id ? "location" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   setMobileMenuOpen(false);
@@ -835,7 +835,7 @@ function HomePage() {
                     "nav-drawer-link",
                     isActive && "nav-drawer-link-active",
                   )}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     setMobileMenuOpen(false);
