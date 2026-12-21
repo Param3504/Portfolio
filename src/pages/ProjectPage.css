@@ -357,6 +357,10 @@
 }
 
 @media (max-width: 900px) {
+  .project-page-gallery-shell .project-screenshots-stack {
+    display: none;
+  }
+
   .project-site-header-actions .project-page-nav-btn,
   .project-site-header-actions .project-site-resume {
     display: none;
@@ -381,10 +385,6 @@
 @media (max-width: 640px) {
   .project-page {
     padding-top: 4rem;
-  }
-
-  .project-page-gallery-shell .project-screenshots-stack {
-    grid-template-columns: 1fr;
   }
 
   .project-keyword {
