@@ -332,6 +332,8 @@ function ContactUspSlider({ slides }: { slides: readonly ContactUspSlide[] }) {
             <div className="contact-usp-slide-media">
               <img
                 src={assetUrl(slide.image)}
+                width={slide.imageWidth}
+                height={slide.imageHeight}
                 alt={slide.imageAlt}
                 loading="lazy"
               />
