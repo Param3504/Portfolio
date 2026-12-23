@@ -60,10 +60,13 @@ export default function ProjectPage() {
 
   return (
     <div className="project-page">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <div className="bg-mesh" aria-hidden />
       <ProjectSiteHeader />
 
-      <main>
+      <main id="main-content">
       <section className="project-page-hero">
         <div className="container">
           <div className="project-page-hero-grid">

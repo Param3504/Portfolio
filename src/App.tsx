@@ -701,6 +701,9 @@ function HomePage() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <div className="bg-mesh" aria-hidden />
       <header
         className={cn(
@@ -958,7 +961,7 @@ function HomePage() {
         </div>
       </div>
 
-      <main>
+      <main id="main-content">
         <section id="home" className="hero section">
           <div className="container hero-grid">
             <div className="hero-copy">
