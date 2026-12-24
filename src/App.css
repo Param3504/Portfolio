@@ -2229,21 +2229,23 @@
 
 .project-modal-carousel-dots {
   display: flex;
-  gap: 0.4rem;
+  gap: 0;
 }
 
 .project-modal-carousel-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  padding: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.525rem;
   border: none;
   border-radius: 999px;
   background: var(--border);
+  background-clip: content-box;
   cursor: pointer;
 }
 
 .project-modal-carousel-dot-active {
   background: var(--accent);
+  background-clip: content-box;
   transform: scale(1.15);
 }
 
