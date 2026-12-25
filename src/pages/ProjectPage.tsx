@@ -112,7 +112,7 @@ export default function ProjectPage() {
             )}
             <ul className="project-highlights project-page-highlights">
               {project.highlights.map((h) => (
-                <li key={h.slice(0, 48)}>
+                <li key={h}>
                   <HighlightText text={h} />
                 </li>
               ))}
