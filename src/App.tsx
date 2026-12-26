@@ -1176,6 +1176,8 @@ function HomePage() {
                     ) : (
                       <img
                         src={assetUrl(project.image)}
+                        width={800}
+                        height={500}
                         alt={project.title}
                         loading="lazy"
                       />
