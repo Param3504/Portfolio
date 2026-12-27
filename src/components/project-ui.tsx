@@ -109,6 +109,7 @@ export function ProjectGalleryCarousel({
                 key={shot.src}
                 type="button"
                 aria-label={shot.caption ?? `Slide ${index + 1}`}
+                aria-current={index === activeIndex ? "true" : undefined}
                 className={cn(
                   "project-modal-carousel-dot",
                   index === activeIndex && "project-modal-carousel-dot-active",
