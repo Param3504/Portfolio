@@ -24,20 +24,34 @@ export default function ProjectPage() {
   const project = projectId ? getProjectById(projectId) : undefined;
 
   useEffect(() => {
-    document.title = project
+    const title = project
       ? `${project.title} · ${import.meta.env.VITE_SITE_NAME ?? "Param Prajapati"}`
       : "Project · Portfolio";
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previous = meta?.content ?? "";
+    document.title = title;
     const summary = project
       ? (project.modalDescription ?? project.stackSummary ?? project.highlights.join(" "))
       : "";
-    if (meta && summary) {
-      meta.content = summary.length > 160 ? `${summary.slice(0, 157).trimEnd()}...` : summary;
-    }
+    const description =
+      summary.length > 160 ? `${summary.slice(0, 157).trimEnd()}...` : summary;
+    const url = project ? `https://param3504.github.io/Portfolio/projects/${project.id}` : "";
+    const targets: [string, string, string][] = [
+      ['meta[name="description"]', "content", description],
+      ['meta[property="og:description"]', "content", description],
+      ['meta[name="twitter:description"]', "content", description],
+      ['meta[property="og:title"]', "content", title],
+      ['meta[name="twitter:title"]', "content", title],
+      ['meta[property="og:url"]', "content", url],
+      ['link[rel="canonical"]', "href", url],
+    ];
+    const restore = targets.map(([selector, attr, value]) => {
+      const el = document.querySelector(selector);
+      const previous = el?.getAttribute(attr) ?? "";
+      if (el && value) el.setAttribute(attr, value);
+      return () => el?.setAttribute(attr, previous);
+    });
     return () => {
       document.title = "Param Prajapati | Portfolio";
-      if (meta) meta.content = previous;
+      restore.forEach((undo) => undo());
     };
   }, [project]);
 
