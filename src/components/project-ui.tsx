@@ -25,7 +25,7 @@ export function ProjectScreenshots({ images }: { images: ProjectScreenshot[] }) 
         ))}
       </div>
 
-      <div className="project-screenshots-carousel" aria-roledescription="carousel" aria-label="Product screenshot carousel">
+      <div className="project-screenshots-carousel" role="region" aria-roledescription="carousel" aria-label="Product screenshot carousel">
         <div className="project-screenshots-carousel-viewport">
           <figure className="project-screenshot-figure">
             <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} />
@@ -94,7 +94,7 @@ export function ProjectGalleryCarousel({
   const goNext = () => setActiveIndex((i) => (i + 1) % images.length);
 
   return (
-    <div className="project-modal-carousel project-page-carousel" aria-roledescription="carousel">
+    <div className="project-modal-carousel project-page-carousel" role="region" aria-roledescription="carousel" aria-label="Project screenshots">
       <div className="project-modal-carousel-viewport">
         <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} />
       </div>
@@ -152,7 +152,7 @@ export function ProjectCardCarousel({
   }, [images.length, intervalMs]);
 
   return (
-    <div className="project-card-carousel" aria-roledescription="carousel">
+    <div className="project-card-carousel" role="region" aria-roledescription="carousel" aria-label="Project screenshots">
       <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} loading="lazy" />
       <div className="project-card-carousel-dots" aria-hidden>
         {images.map((shot, index) => (

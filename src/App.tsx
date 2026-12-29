@@ -314,7 +314,7 @@ function ContactUspSlider({ slides }: { slides: readonly ContactUspSlide[] }) {
   }, [slides.length]);
 
   return (
-    <div className="contact-usp-slider" aria-roledescription="carousel" aria-label="Core strengths">
+    <div className="contact-usp-slider" role="region" aria-roledescription="carousel" aria-label="Core strengths">
       <div
         className="contact-usp-slider-track"
         style={{ transform: `translateX(-${activeIndex * 100}%)` }}
