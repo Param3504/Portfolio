@@ -134,10 +134,12 @@ export function ProjectCardCarousel({
   images,
   initialIndex = 0,
   intervalMs = 2000,
+  label = "Project screenshots",
 }: {
   images: ProjectScreenshot[];
   initialIndex?: number;
   intervalMs?: number;
+  label?: string;
 }) {
   const start = Math.min(Math.max(0, initialIndex), images.length - 1);
   const [activeIndex, setActiveIndex] = useState(start);
@@ -152,7 +154,7 @@ export function ProjectCardCarousel({
   }, [images.length, intervalMs]);
 
   return (
-    <div className="project-card-carousel" role="region" aria-roledescription="carousel" aria-label="Project screenshots">
+    <div className="project-card-carousel" role="region" aria-roledescription="carousel" aria-label={label}>
       <img key={active.src} src={assetUrl(active.src)} width={active.width} height={active.height} alt={active.alt} loading="lazy" />
       <div className="project-card-carousel-dots" aria-hidden>
         {images.map((shot, index) => (

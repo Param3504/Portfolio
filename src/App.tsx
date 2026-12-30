@@ -1172,6 +1172,7 @@ function HomePage() {
                           project.cardScreenshots ?? project.screenshots ?? []
                         }
                         initialIndex={project.screenshotsInitialIndex}
+                        label={`${project.title} screenshots`}
                       />
                     ) : (
                       <img
