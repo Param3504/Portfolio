@@ -136,7 +136,7 @@ function ExperienceTabs({ jobs }: { jobs: Experience[] }) {
         {job.intro && <p>{job.intro}</p>}
         <ul className="experience-bullets">
           {job.bullets.map((bullet) => (
-            <li key={bullet.slice(0, 36)}>
+            <li key={bullet}>
               {job.highlightTerms?.length
                 ? highlightTermsInText(bullet, job.highlightTerms)
                 : bullet}
@@ -196,7 +196,7 @@ function AboutTabs({ tabs }: { tabs: AboutTab[] }) {
         ) : (
           <>
             {active.paragraphs?.map((para, index) => (
-              <p key={para.slice(0, 28)}>
+              <p key={para}>
                 {index === active.highlightParagraphIndex &&
                 active.highlightTerms
                   ? highlightTermsInText(para, active.highlightTerms)
@@ -1124,7 +1124,7 @@ function HomePage() {
                     )}
                   <ul className="project-highlights">
                     {featured.highlights.map((h) => (
-                      <li key={h.slice(0, 40)}>{h}</li>
+                      <li key={h}>{h}</li>
                     ))}
                   </ul>
                 </div>
