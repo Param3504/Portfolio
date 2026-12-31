@@ -6,6 +6,8 @@ Personal portfolio site built with **React, TypeScript, and Vite**. Content come
 
 ## Run locally
 
+The deploy workflow builds with Node.js 20, so use Node.js 20 or newer locally.
+
 ```bash
 git clone https://github.com/Param3504/Portfolio.git
 cd Portfolio
