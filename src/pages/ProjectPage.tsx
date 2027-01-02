@@ -32,7 +32,10 @@ export default function ProjectPage() {
       ? (project.modalDescription ?? project.stackSummary ?? project.highlights.join(" "))
       : "";
     const description =
-      summary.length > 160 ? `${summary.slice(0, 157).trimEnd()}...` : summary;
+      summary.length > 160
+        ? (summary.slice(0, 161).match(/^.{60,}[.!?](?=\s)/)?.[0] ??
+          `${summary.slice(0, 159).replace(/\s+\S*$/, "")}…`)
+        : summary;
     const url = project ? `https://param3504.github.io/Portfolio/projects/${project.id}` : "";
     const targets: [string, string, string][] = [
       ['meta[name="description"]', "content", description],
