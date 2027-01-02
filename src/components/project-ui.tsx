@@ -188,6 +188,7 @@ export function ArchitectureTabs({ layers }: { layers: ArchitectureLayer[] }) {
               type="button"
               role="tab"
               aria-selected={isActive}
+              aria-controls="architecture-panel"
               className={cn("architecture-tab", isActive && "architecture-tab-active")}
               onClick={() => setActiveIndex(index)}
             >
@@ -196,7 +197,7 @@ export function ArchitectureTabs({ layers }: { layers: ArchitectureLayer[] }) {
           );
         })}
       </div>
-      <div className="architecture-panel" role="tabpanel">
+      <div className="architecture-panel" role="tabpanel" id="architecture-panel">
         <div className="architecture-panel-copy">
           <h4 className="architecture-panel-title">{active.title}</h4>
           <p>{active.description}</p>
